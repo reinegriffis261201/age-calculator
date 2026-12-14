@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Age Calculator — your exact age in years, months and days, total days lived, next birthday countdown and zodiac sign, right in your browser.">
+  <title>Age Calculator — How old are you, exactly?</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">🎂 Age · No account needed</span>
+      <h1>Age <span>Calculator</span></h1>
+      <p>Pick a birth date and see the exact age — years, months, days, and everything in between.<br><em>Tính tuổi chính xác theo năm, tháng, ngày — kèm đếm ngược sinh nhật tiếp theo.</em></p>
+      <div class="stats">
+        <div class="stat"><b id="statYears">—</b><span>years old</span></div>
+        <div class="stat"><b id="statDays">—</b><span>days lived</span></div>
+        <div class="stat"><b id="statNext">—</b><span>days to birthday</span></div>
+        <div class="stat"><b id="statZodiac">—</b><span>zodiac sign</span></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Your dates</h2>
+        <div class="controls">
+          <div class="field">
+            <label for="birthDate">Date of birth</label>
+            <input type="date" id="birthDate">
+          </div>
+          <div class="field">
+            <label for="atDate">Age at date</label>
+            <input type="date" id="atDate">
+          </div>
+        </div>
+        <div class="chips" id="presetChips">
+          <button type="button" data-birth="2000-01-01">Born 1 Jan 2000</button>
+          <button type="button" data-birth="1990-06-15">Born 15 Jun 1990</button>
+          <button type="button" data-birth="2010-09-02">Born 2 Sep 2010</button>
+          <button type="button" id="todayBtn">Age at: today</button>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <p class="big" id="ageLine">Pick a birth date to start.</p>
+          <p class="muted" id="detailLine"></p>
+        </div>
+
+        <div class="grid" id="totalsGrid"></div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="copyBtn" type="button">Copy result</button>
+          <button class="btn" id="clearBtn" type="button">Clear history</button>
+        </div>
+        <p class="muted" id="copyNote"></p>
+      </section>
+
+      <section class="card">
+        <h2>Recent calculations</h2>
+        <ul class="history" id="historyList"></ul>
+        <p class="muted">Everything runs locally; history lives only in your browser's localStorage.</p>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
